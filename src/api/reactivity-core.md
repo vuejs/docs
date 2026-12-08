@@ -132,7 +132,9 @@ Returns a reactive proxy of the object.
 
   To avoid the deep conversion and only retain reactivity at the root level, use [shallowReactive()](./reactivity-advanced#shallowreactive) instead.
 
-  The returned object and its nested objects are wrapped with [ES Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) and **not** equal to the original objects. It is recommended to work exclusively with the reactive proxy and avoid relying on the original object.
+  Vue wraps objects it can make reactive in [ES proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy). The proxies have a different identity from the original objects. It is recommended to work exclusively with the reactive proxy and avoid relying on the original object.
+
+  When given a non-extensible raw object, `reactive()` returns it as-is. This includes objects passed to `Object.seal()`, `Object.freeze()`, or `Object.preventExtensions()`. For example, if you seal a plain object before calling `reactive()`, changes to its existing properties go untracked.
 
 - **Example**
 
