@@ -337,6 +337,8 @@ export default {
 
 It should be noted that the ref array does **not** guarantee the same order as the source array.
 
+The array behavior applies only when the `v-for` and the `ref` are in the same template. Slot content is compiled in the component that provides it, so if a child component renders that slot inside its own `v-for`, the compiler cannot know about the loop, and the ref holds a single element (the last one rendered) instead of an array. To collect every element in this case, use a [function ref](#function-refs), which is called once for each element on every render.
+
 ## Function Refs {#function-refs}
 
 Instead of a string key, the `ref` attribute can also be bound to a function, which will be called on each component update and gives you full flexibility on where to store the element reference. The function receives the element reference as the first argument:
