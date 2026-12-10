@@ -389,7 +389,7 @@ Assign a global handler for uncaught errors propagating from within the applicat
   - Transition hooks
 
   :::tip
-  In production, the 3rd argument (`info`) will be a shortened code instead of the full information string. You can find the code to string mapping in the [Production Error Code Reference](/error-reference/#runtime-errors).
+  In production, the 3rd argument (`info`) will be a URL pointing to the matching entry in the [Production Error Code Reference](/error-reference/#runtime-errors) (for example, `https://vuejs.org/error-reference/#runtime-0`) instead of the full information string.
   :::
 
 - **Example**
