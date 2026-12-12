@@ -26,6 +26,7 @@ const store = useStore({
   builtinImportMap: importMap
 })
 
+const repl = ref<InstanceType<typeof Repl>>()
 const instruction = ref<HTMLElement>()
 
 const preferComposition = inject('prefer-composition') as Ref<boolean>
@@ -72,7 +73,7 @@ const nextStep = computed(() => {
 
 const showingHint = ref(false)
 
-function updateExample(scroll = false) {
+async function updateExample(scroll = false) {
   let hash = location.hash.slice(1)
   if (!data.hasOwnProperty(hash)) {
     hash = 'step-1'
@@ -82,7 +83,7 @@ function updateExample(scroll = false) {
 
   const content = showingHint.value ? data[hash]._hint! : data[hash]
 
-  store.setFiles(
+  await store.setFiles(
     preferSFC.value
       ? resolveSFCExample(content, preferComposition.value)
       : resolveNoBuildExample(content, preferComposition.value),
@@ -96,9 +97,16 @@ function updateExample(scroll = false) {
   }
 }
 
-function toggleResult() {
-  showingHint.value = !showingHint.value
-  updateExample()
+async function showExample(hint: boolean) {
+  showingHint.value = hint
+  await updateExample()
+
+  // A pending edit may not have reached the store, so resetting to the same
+  // stored value would leave CodeMirror showing the unsaved edit.
+  const editor = repl.value?.getEditorInstance<'codemirror'>()
+  if (editor && editor.getValue() !== store.activeFile.code) {
+    editor.setValue(store.activeFile.code)
+  }
 }
 
 watch([preferComposition, preferSFC], () => updateExample())
@@ -125,10 +133,11 @@ updateExample()
         >
       </VTFlyout>
       <div class="vt-doc" v-html="currentDescription"></div>
-      <div class="hint" v-if="data[currentStep]?._hint">
-        <button @click="toggleResult">
-          {{ showingHint ? 'Reset' : 'Show me!' }}
+      <div class="hint">
+        <button v-if="data[currentStep]?._hint" @click="showExample(true)">
+          Show me!
         </button>
+        <button class="reset" @click="showExample(false)">Reset</button>
       </div>
       <footer>
         <a v-if="prevStep" :href="`#${prevStep}`"
@@ -141,6 +150,7 @@ updateExample()
       </footer>
     </article>
     <Repl
+      ref="repl"
       layout="vertical"
       :editor="CodeMirror"
       :store="store"
@@ -232,6 +242,8 @@ footer a {
 }
 
 .hint {
+  display: flex;
+  gap: 8px;
   padding-top: 1em;
 }
 
@@ -242,6 +254,11 @@ button {
   border-radius: 8px;
   font-weight: 600;
   font-size: 14px;
+}
+
+button.reset {
+  background-color: var(--vt-c-bg-mute);
+  color: var(--vt-c-text-1);
 }
 
 @media (min-width: 1377px) {
