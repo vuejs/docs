@@ -50,4 +50,4 @@ app.config.errorHandler = (err, instance, info) => {
 }
 ```
 
-Services such as [Sentry](https://docs.sentry.io/platforms/javascript/guides/vue/) and [Bugsnag](https://docs.bugsnag.com/platforms/javascript/vue/) also provide official integrations for Vue.
+Services such as [Sentry](https://docs.sentry.io/platforms/javascript/guides/vue/), [Bugsnag](https://docs.bugsnag.com/platforms/javascript/vue/), and [LogBrew](https://docs.logbrew.co/guides/vue) also provide official integrations for Vue.
