@@ -73,7 +73,7 @@ Renders input as a [Node.js Readable stream](https://nodejs.org/api/stream.html#
 
 ## pipeToNodeWritable() {#pipetonodewritable}
 
-Render and pipe to an existing [Node.js Writable stream](https://nodejs.org/api/stream.html#stream_writable_streams) instance.
+Renders the input application or VNode to HTML and writes it to the given [Node.js Writable stream](https://nodejs.org/api/stream.html#stream_writable_streams).
 
 - **Exported from `vue/server-renderer`**
 
@@ -122,7 +122,7 @@ Renders input as a [Web ReadableStream](https://developer.mozilla.org/en-US/docs
 
 ## pipeToWebWritable() {#pipetowebwritable}
 
-Render and pipe to an existing [Web WritableStream](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream) instance.
+Renders the input application or VNode to HTML and writes it to the given [Web WritableStream](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream).
 
 - **Exported from `vue/server-renderer`**
 
