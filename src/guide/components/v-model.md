@@ -36,7 +36,19 @@ The parent can then bind a value with `v-model`:
 The value returned by `defineModel()` is a ref. It can be accessed and mutated like any other ref, except that it acts as a two-way binding between a parent value and a local one:
 
 - Its `.value` is synced with the value bound by the parent `v-model`;
-- When it is mutated by the child, it causes the parent bound value to be updated as well.
+- When its `.value` is assigned a new value in the child, it causes the parent bound value to be updated as well.
+
+Assigning a new value to `.value` is what emits `update:modelValue`. Mutating nested properties of an object or array does not emit the event. In that case, assign a new object or array to `.value` instead:
+
+```js
+const model = defineModel()
+
+// Does not emit update:modelValue
+model.value.labels.push('new')
+
+// Emits update:modelValue
+model.value = { ...model.value, labels: [...model.value.labels, 'new'] }
+```
 
 This means you can also bind this ref to a native input element with `v-model`, making it straightforward to wrap native input elements while providing the same `v-model` usage:
 
@@ -57,7 +69,9 @@ const model = defineModel()
 `defineModel` is a convenience macro. The compiler expands it to the following:
 
 - A prop named `modelValue`, which the local ref's value is synced with;
-- An event named `update:modelValue`, which is emitted when the local ref's value is mutated.
+- An event named `update:modelValue`, which is emitted when the local ref's value is assigned.
+
+If the parent does not bind `v-model` (or does not provide an `update:modelValue` listener), assigning to the model ref still updates the child's local value, but there is no parent listener to handle the emitted event.
 
 This is how you would implement the same child component shown above prior to 3.4:
 
