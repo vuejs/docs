@@ -281,7 +281,7 @@ const model = defineModel()
 // OR: declares "modelValue" prop with options
 const model = defineModel({ type: String })
 
-// emits "update:modelValue" when mutated
+// emits "update:modelValue" when its value is assigned
 model.value = 'hello'
 
 // declares "count" prop, consumed by parent via v-model:count
@@ -290,10 +290,12 @@ const count = defineModel('count')
 const count = defineModel('count', { type: Number, default: 0 })
 
 function inc() {
-  // emits "update:count" when mutated
+  // emits "update:count" when its value is assigned
   count.value++
 }
 ```
+
+Mutating nested properties of an object or array does not emit the update event. Assign a new object or array to the model ref instead.
 
 :::warning
 If you have a `default` value for `defineModel` prop and you don't provide any value for this prop from the parent component, it can cause a de-synchronization between parent and child components. In the example below, the parent's `myRef` is undefined, but the child's `model` is 1:
