@@ -5,7 +5,7 @@ There are many great newsletters / Vue-dedicated blogs from the community bringi
 - [Vue.js Feed](https://vuejsfeed.com/)
 - [Michael Thiessen](https://michaelnthiessen.com/newsletter)
 - [Jakub Andrzejewski](https://dev.to/jacobandrewsky)
-- [Weekly Vue News](https://weekly-vue.news/)
+- [VueDigest](https://vuedigest.com/subscribe)
 - [Vue.js Developers Newsletter](https://vuejsdevelopers.com/newsletter/)
 
 If you know a great one that isn't already included, please submit a pull request using the link below!
