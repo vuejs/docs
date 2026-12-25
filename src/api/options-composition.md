@@ -41,7 +41,7 @@ Provide values that can be injected by descendant components.
       return {
         msg: 'foo'
       }
-    }
+    },
     provide() {
       return {
         msg: this.msg
