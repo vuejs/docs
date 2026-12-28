@@ -798,11 +798,13 @@ export default defineConfigWithTheme<ThemeConfig>({
           'about/team.md',
           'about/privacy.md',
           'about/coc.md',
+          'api/index.md',
           'developers/**/*',
           'ecosystem/themes.md',
           'examples/**/*',
           'partners/**/*',
           'sponsor/**/*',
+          'tutorial/index.md',
           'index.md'
         ],
         customLLMsTxtTemplate: `\
