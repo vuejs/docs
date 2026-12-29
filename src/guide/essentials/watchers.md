@@ -198,7 +198,20 @@ watch(obj, (newValue, oldValue) => {
 obj.count++
 ```
 
-This should be differentiated with a getter that returns a reactive object - in the latter case, the callback will only fire if the getter returns a different object:
+When you pass a ref containing an object or array to `watch()`, the watcher is shallow by default. For example, pushing an item mutates the reactive array without replacing the ref's `.value`. Only the assignment below triggers the watcher.
+
+```js
+const items = ref([])
+
+watch(items, () => {
+  // fires when the array is replaced
+})
+
+items.value.push('apple') // doesn't trigger the watcher
+items.value = ['pear'] // triggers the watcher
+```
+
+Similarly, when you watch a getter that returns a reactive object, the callback only fires if the getter returns a different object.
 
 ```js
 watch(
@@ -209,7 +222,7 @@ watch(
 )
 ```
 
-You can, however, force the second case into a deep watcher by explicitly using the `deep` option:
+To also track nested mutations when watching a ref or a getter, use the `deep` option.
 
 ```js
 watch(
