@@ -223,10 +223,10 @@ See also: [Typing Component Emits](/guide/typescript/options-api#typing-componen
 
 </div>
 
-Although optional, it is recommended to define all emitted events in order to better document how a component should work. It also allows Vue to exclude known listeners from [fallthrough attributes](/guide/components/attrs#v-on-listener-inheritance), avoiding edge cases caused by DOM events manually dispatched by 3rd party code.
+Although optional, it is recommended to define all emitted events in order to better document how a component should work. It also allows Vue to exclude listeners for declared events from [fallthrough attributes](/guide/components/attrs#v-on-listener-inheritance).
 
 :::tip
-If a native event (e.g., `click`) is defined in the `emits` option, the listener will now only listen to component-emitted `click` events and no longer respond to native `click` events.
+Suppose a component renders a single `<button>` as its root and emits `click` when the button is clicked. If `click` isn't declared, a parent's `@click` listener can run twice, once for the emitted event and once for the native click on the button. Declaring `click` in `emits` makes the listener respond only to the component's `click` event.
 :::
 
 ## Events Validation {#events-validation}
