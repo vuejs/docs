@@ -206,6 +206,7 @@ The syntax works with [`<script setup>`](./sfc-script-setup), and supports JavaS
 import { ref } from 'vue'
 const theme = ref({
     color: 'red',
+    size: 16,
 })
 </script>
 
@@ -216,8 +217,11 @@ const theme = ref({
 <style scoped>
 p {
   color: v-bind('theme.color');
+  font-size: v-bind('theme.size + "px"');
 }
 </style>
 ```
+
+Vue does not add CSS units to numbers. In this example, the expression inside `v-bind()` turns `16` into `16px`. If `theme.size` already includes a unit, such as `'1rem'`, use `v-bind('theme.size')` directly.
 
 The actual value will be compiled into a hashed CSS custom property, so the CSS is still static. The custom property will be applied to the component's root element via inline styles and reactively updated if the source value changes.
