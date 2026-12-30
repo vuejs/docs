@@ -34,7 +34,7 @@ A function that programmatically returns the virtual DOM tree of the component.
 
   ```ts
   interface ComponentOptions {
-    render?(this: ComponentPublicInstance) => VNodeChild
+    render?(this: ComponentPublicInstance): VNodeChild
   }
 
   type VNodeChild = VNodeChildAtom | VNodeArrayChildren

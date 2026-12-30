@@ -182,7 +182,7 @@ Renders input in streaming mode using a simple readable interface.
       push(chunk) {
         if (chunk === null) {
           // done
-          console(`render complete: ${res}`)
+          console.log(`render complete: ${res}`)
         } else {
           res += chunk
         }

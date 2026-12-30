@@ -449,7 +449,7 @@ Render the element and component once only, and skip future updates.
   ```vue-html
   <!-- single element -->
   <span v-once>This will never change: {{msg}}</span>
-  <!-- the element have children -->
+  <!-- the element has children -->
   <div v-once>
     <h1>Comment</h1>
     <p>{{msg}}</p>
