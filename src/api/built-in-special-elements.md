@@ -119,7 +119,7 @@ Denotes slot content outlets in templates.
   ```ts
   interface SlotProps {
     /**
-     * Any props passed to <slot> are passed as arguments
+     * Any props passed to <slot> to be passed as arguments
      * for scoped slots
      */
     [key: string]: any
