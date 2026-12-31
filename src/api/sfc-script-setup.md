@@ -169,6 +169,8 @@ const emit = defineEmits(['change', 'delete'])
 
 - `defineProps` and `defineEmits` are **compiler macros** only usable inside `<script setup>`. They do not need to be imported, and are compiled away when `<script setup>` is processed.
 
+- Call these macros at the top level of `<script setup>`. The compiler won't recognize a macro nested inside a regular function call, such as `toRefs(defineProps(['foo']))`. Instead, declare `const props = defineProps(['foo'])` first, then call `toRefs(props)`.
+
 - `defineProps` accepts the same value as the `props` option, while `defineEmits` accepts the same value as the `emits` option.
 
 - `defineProps` and `defineEmits` provide proper type inference based on the options passed.
