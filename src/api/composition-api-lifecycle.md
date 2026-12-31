@@ -315,7 +315,7 @@ Registers an async function to be resolved before the component instance is to b
 
   If the callback returns a Promise, the server renderer will wait until the Promise is resolved before rendering the component.
 
-  This hook is only called during server-side rendering can be used to perform server-only data fetching.
+  This hook is only called during server-side rendering and can be used to perform server-only data fetching.
 
 - **Example**
 
