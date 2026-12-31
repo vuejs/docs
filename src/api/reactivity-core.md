@@ -558,6 +558,8 @@ Watches one or more reactive data sources and invokes a callback function when t
 
 Register a cleanup function to be executed when the current watcher is about to re-run. Can only be called during the synchronous execution of a `watchEffect` effect function or `watch` callback function (i.e. it cannot be called after an `await` statement in an async function.)
 
+If there is no active watcher, `onWatcherCleanup()` skips registration and warns in development. Pass `true` as the second argument (`failSilently`) to suppress the warning.
+
 - **Type**
 
   ```ts
