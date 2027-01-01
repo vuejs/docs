@@ -126,7 +126,7 @@ Main article: [Testing Guide](/guide/scaling-up/testing).
 
 - [Vitest](https://vitest.dev/) is a test runner created by Vue / Vite team members that focuses on speed. It is specifically designed for Vite-based applications to provide the same instant feedback loop for unit / component testing.
 
-- [Jest](https://jestjs.io/) can be made to work with Vite via [vite-jest](https://github.com/sodatea/vite-jest). However, this is only recommended if you have existing Jest-based test suites that you need to migrate over to a Vite-based setup, as Vitest provides similar functionalities with a much more efficient integration.
+- [Jest](https://jestjs.io/) can be made to work with Vite via [vite-jest](https://github.com/haoqunjiang/vite-jest). However, this is only recommended if you have existing Jest-based test suites that you need to migrate over to a Vite-based setup, as Vitest provides similar functionalities with a much more efficient integration.
 
 ## Linting {#linting}
 
@@ -140,7 +140,7 @@ Users previously using Vue CLI may be used to having linters configured via webp
 
 3. Run ESLint as part of the production build command, so you get full linter feedback before shipping to production.
 
-4. (Optional) Setup tools like [lint-staged](https://github.com/okonet/lint-staged) to automatically lint modified files on git commit.
+4. (Optional) Setup tools like [lint-staged](https://github.com/lint-staged/lint-staged) to automatically lint modified files on git commit.
 
 ## Formatting {#formatting}
 
