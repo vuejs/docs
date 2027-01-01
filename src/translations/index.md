@@ -21,12 +21,12 @@ aside: false
 - [Čeština / Czech](https://cs.vuejs.org/) [[source](https://github.com/vuejs-translations/docs-cs)]
 - [繁體中文 / Traditional Chinese](https://zh-hk.vuejs.org/) [[source](https://github.com/vuejs-translations/docs-zh-hk)]
 - [Polski / Polish](https://pl.vuejs.org/) [[source](https://github.com/vuejs-translations/docs-pl)]
+- [Türkçe / Turkish](https://vuejs-docs-tr.vercel.app/) [[source](https://github.com/poyrazavsever/vuejs-docs-tr)]
 
 ## Work in Progress Languages {#work-in-progress-languages}
 
 - [العربية / Arabic](https://ar.vuejs.org/) [[source](https://github.com/vuejs-translations/docs-ar)]
 - [Español / Spanish](https://vue3-spanish-docs.netlify.app/) [[source](https://github.com/icarusgk/vuejs-spanish-docs)]
-- [Türkçe / Turkish](https://vuejs-docs-tr.vercel.app/) [[source](https://github.com/poyrazavsever/vuejs-docs-tr)]
 
 ## Contributing to Translations {#contributing-to-translations}
 

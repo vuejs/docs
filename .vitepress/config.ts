@@ -718,6 +718,11 @@ export default defineConfigWithTheme<ThemeConfig>({
         repo: 'https://github.com/vuejs-translations/docs-pl'
       },
       {
+        link: 'https://vuejs-docs-tr.vercel.app',
+        text: 'Türkçe',
+        repo: 'https://github.com/poyrazavsever/vuejs-docs-tr'
+      },
+      {
         link: '/translations/',
         text: 'Help Us Translate!',
         isTranslationsDesc: true
