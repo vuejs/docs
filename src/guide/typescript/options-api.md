@@ -275,11 +275,15 @@ export default defineComponent({
 Without proper type augmentation, the arguments of this hook will implicitly have `any` type. We can augment the `ComponentCustomOptions` interface to support these custom options:
 
 ```ts
-import { Route } from 'vue-router'
+import type { RouteLocationNormalized } from 'vue-router'
 
 declare module 'vue' {
   interface ComponentCustomOptions {
-    beforeRouteEnter?(to: Route, from: Route, next: () => void): void
+    beforeRouteEnter?(
+      to: RouteLocationNormalized,
+      from: RouteLocationNormalized,
+      next: () => void
+    ): void
   }
 }
 ```
