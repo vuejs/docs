@@ -136,11 +136,15 @@ Used to augment the component options type to support custom options.
 - **Example**
 
   ```ts
-  import { Route } from 'vue-router'
+  import type { RouteLocationNormalized } from 'vue-router'
 
   declare module 'vue' {
     interface ComponentCustomOptions {
-      beforeRouteEnter?(to: any, from: any, next: () => void): void
+      beforeRouteEnter?(
+        to: RouteLocationNormalized,
+        from: RouteLocationNormalized,
+        next: () => void
+      ): void
     }
   }
   ```
