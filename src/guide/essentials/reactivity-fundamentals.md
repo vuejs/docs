@@ -461,6 +461,22 @@ The `reactive()` API has a few limitations:
    callSomeFunction(state.count)
    ```
 
+4. **Class instances with native private fields:** `reactive()` wraps objects in a Proxy. If a class instance uses native private fields (`#field`), accessing a getter or method that reads that field through the reactive proxy will throw, because the private-field brand check fails on the proxy:
+
+   ```js
+   class X {
+     #a = 'secret'
+     get getA() {
+       return this.#a
+     }
+   }
+
+   const x = reactive(new X())
+   x.getA // throws TypeError: Cannot read private member #a
+   ```
+
+   Keep such instances out of deep reactivity — for example, store them with `shallowRef()` or `markRaw()`, or use conventional (non-`#`) properties if the instance must be deeply reactive.
+
 Due to these limitations, we recommend using `ref()` as the primary API for declaring reactive state.
 
 ## Additional Ref Unwrapping Details \*\* {#additional-ref-unwrapping-details}
