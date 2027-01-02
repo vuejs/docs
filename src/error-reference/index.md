@@ -13,7 +13,7 @@ onMounted(() => {
 
 ## Runtime Errors {#runtime-errors}
 
-In production builds, the 3rd argument passed to the following error handler APIs will be a short code instead of the full information string:
+In production builds, the 3rd argument passed to the following error handler APIs will be a link to the matching entry on this page (for example, `https://vuejs.org/error-reference/#runtime-0`) instead of the full information string:
 
 - [`app.config.errorHandler`](/api/application#app-config-errorhandler)
 - [`onErrorCaptured`](/api/composition-api-lifecycle#onerrorcaptured) (Composition API)
